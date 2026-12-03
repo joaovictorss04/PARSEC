@@ -83,7 +83,24 @@ EXC = (P − ETP) − ALT     se ARM = CAD; senão 0
 - Chuva abaixo de **0,5 mm** é tratada como zero: não chega a repor o solo.
 - O armazenamento inicial de cada unidade é igual à sua `CAD`.
 - O estado do dia anterior é sempre o **da mesma unidade**. Os dados são ordenados por unidade e data, e uma fazenda nunca herda o saldo de outra.
-- Uma ETP faltante não interrompe o processamento: ela é estimada pela média da unidade, da região ou do dia.
+- A versão atual exige chuva e ETP válidas. A imputação de ETP por unidade, região ou dia é planejada para a etapa de ingestão.
+
+## Rodar o exemplo local
+
+Com Python 3.10 ou superior, sem instalar bibliotecas:
+
+```sh
+python csv_cli.py examples/observacoes.csv
+python -m unittest discover -s tests -v
+```
+
+O exemplo contém somente dados fictícios. O CSV usa uma linha por unidade e dia,
+separador vírgula, decimais com ponto e data ISO (`AAAA-MM-DD`). O programa
+rejeita valores ausentes, dias duplicados, lacunas no calendário da unidade e
+mudanças de CAD na mesma série. O resultado sai em CSV na tela, sem chamar APIs.
+
+O motor atual calcula o balanço histórico. Projeções e classes de
+disponibilidade operacional ainda não são produzidas pelo exemplo.
 
 ## Roadmap
 
